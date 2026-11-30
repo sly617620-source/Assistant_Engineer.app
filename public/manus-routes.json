@@ -1,0 +1,9 @@
+{
+  "routes": [
+    { "path": "/", "title": "الرئيسية" },
+    { "path": "/library", "title": "المكتبة" },
+    { "path": "/calculators", "title": "الحاسبات" },
+    { "path": "/profile", "title": "حسابي" },
+    { "path": "/block/:id", "title": "تفاصيل البلوك" }
+  ]
+}
