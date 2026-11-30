@@ -40,6 +40,6 @@ pnpm dev:metro   # Expo Web/Metro على 8081
 
 ## بناء Android APK من GitHub
 
-يوجد workflow في `.github/workflows/android-apk.yml`. بعد رفعه إلى GitHub، افتح تبويب **Actions** ثم اختر **Build Android APK** واضغط **Run workflow**، أو ادفع أي تعديل إلى `main` ليبدأ البناء تلقائيًا. عند نجاحه افتح تشغيل الـworkflow ثم قسم **Artifacts** ونزّل `muhandis-assistant-debug-apk`، وبعد فك الضغط ستجد ملف `app-debug.apk`.
+يوجد workflow في `.github/workflows/android-apk.yml`. بعد رفعه إلى GitHub، افتح تبويب **Actions** ثم اختر **Build Android APK** واضغط **Run workflow**، أو ادفع أي تعديل إلى `main` ليبدأ البناء تلقائيًا. عند نجاحه افتح تشغيل الـworkflow ثم قسم **Artifacts** ونزّل `muhandis-assistant-release-apk`، وبعد فك الضغط ستجد ملف `app-release.apk`.
 
-هذا APK تجريبي Debug مناسب للتثبيت والاختبار، وليس إصدارًا نهائيًا للنشر في Google Play. نشر المتجر يحتاج توقيع Release وملف AAB وإدارة مفتاح توقيع آمن.
+هذا Release APK مستقل مناسب للتثبيت والاختبار دون تشغيل Metro، لكنه ما يزال موقّعًا بمفتاح Debug الافتراضي وليس إصدار Google Play النهائي. نشر المتجر يحتاج توقيعًا إنتاجيًا وملف AAB وإدارة مفتاح توقيع آمن.
