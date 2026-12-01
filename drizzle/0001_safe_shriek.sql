@@ -1,4 +1,4 @@
-CREATE TABLE `agent_runs` (
+CREATE TABLE IF NOT EXISTS `agent_runs` (
 	`id` int AUTO_INCREMENT NOT NULL,
 	`conversationId` int NOT NULL,
 	`agentType` enum('engineering_assistant','project_reviewer','materials_advisor') NOT NULL,
@@ -11,7 +11,7 @@ CREATE TABLE `agent_runs` (
 	CONSTRAINT `agent_runs_id` PRIMARY KEY(`id`)
 );
 --> statement-breakpoint
-CREATE TABLE `ai_conversations` (
+CREATE TABLE IF NOT EXISTS `ai_conversations` (
 	`id` int AUTO_INCREMENT NOT NULL,
 	`userId` int,
 	`anonymousSessionId` varchar(80),
@@ -22,7 +22,7 @@ CREATE TABLE `ai_conversations` (
 	CONSTRAINT `ai_conversations_id` PRIMARY KEY(`id`)
 );
 --> statement-breakpoint
-CREATE TABLE `ai_messages` (
+CREATE TABLE IF NOT EXISTS `ai_messages` (
 	`id` int AUTO_INCREMENT NOT NULL,
 	`conversationId` int NOT NULL,
 	`role` enum('user','assistant','system') NOT NULL,
@@ -31,7 +31,7 @@ CREATE TABLE `ai_messages` (
 	CONSTRAINT `ai_messages_id` PRIMARY KEY(`id`)
 );
 --> statement-breakpoint
-CREATE TABLE `projects` (
+CREATE TABLE IF NOT EXISTS `projects` (
 	`id` int AUTO_INCREMENT NOT NULL,
 	`userId` int NOT NULL,
 	`name` varchar(160) NOT NULL,
@@ -42,14 +42,14 @@ CREATE TABLE `projects` (
 	CONSTRAINT `projects_id` PRIMARY KEY(`id`)
 );
 --> statement-breakpoint
-CREATE TABLE `resource_bookmarks` (
+CREATE TABLE IF NOT EXISTS `resource_bookmarks` (
 	`userId` int NOT NULL,
 	`resourceId` varchar(80) NOT NULL,
 	`createdAt` timestamp NOT NULL DEFAULT (now()),
 	CONSTRAINT `resource_bookmarks_userId_resourceId_pk` PRIMARY KEY(`userId`,`resourceId`)
 );
 --> statement-breakpoint
-CREATE TABLE `resource_items` (
+CREATE TABLE IF NOT EXISTS `resource_items` (
 	`id` varchar(80) NOT NULL,
 	`kind` enum('block','template') NOT NULL,
 	`nameAr` varchar(255) NOT NULL,
@@ -60,11 +60,11 @@ CREATE TABLE `resource_items` (
 	`unit` varchar(16),
 	`insertionPoint` varchar(255),
 	`license` varchar(255),
-	`views` json NOT NULL DEFAULT ('[]'),
+	`views` json NOT NULL,
 	`size` varchar(120),
 	`accent` varchar(16),
 	`description` text NOT NULL,
-	`tags` json NOT NULL DEFAULT ('[]'),
+	`tags` json NOT NULL,
 	`format` varchar(32),
 	`scale` varchar(32),
 	`isPublished` int NOT NULL DEFAULT 1,
@@ -73,12 +73,12 @@ CREATE TABLE `resource_items` (
 	CONSTRAINT `resource_items_id` PRIMARY KEY(`id`)
 );
 --> statement-breakpoint
-CREATE TABLE `user_profiles` (
+CREATE TABLE IF NOT EXISTS `user_profiles` (
 	`id` int AUTO_INCREMENT NOT NULL,
 	`userId` int NOT NULL,
 	`specialty` varchar(120),
 	`country` varchar(120),
-	`preferredPrograms` json NOT NULL DEFAULT ('[]'),
+	`preferredPrograms` json NOT NULL,
 	`onboardingCompleted` int NOT NULL DEFAULT 0,
 	`createdAt` timestamp NOT NULL DEFAULT (now()),
 	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
@@ -86,11 +86,11 @@ CREATE TABLE `user_profiles` (
 	CONSTRAINT `user_profiles_user_unique` UNIQUE(`userId`)
 );
 --> statement-breakpoint
-CREATE INDEX `agent_runs_conversation_idx` ON `agent_runs` (`conversationId`);--> statement-breakpoint
-CREATE INDEX `ai_conversations_user_idx` ON `ai_conversations` (`userId`);--> statement-breakpoint
-CREATE INDEX `ai_conversations_guest_idx` ON `ai_conversations` (`anonymousSessionId`);--> statement-breakpoint
-CREATE INDEX `ai_messages_conversation_idx` ON `ai_messages` (`conversationId`);--> statement-breakpoint
-CREATE INDEX `projects_user_idx` ON `projects` (`userId`);--> statement-breakpoint
-CREATE INDEX `resource_bookmarks_resource_idx` ON `resource_bookmarks` (`resourceId`);--> statement-breakpoint
-CREATE INDEX `resource_items_kind_idx` ON `resource_items` (`kind`);--> statement-breakpoint
-CREATE INDEX `resource_items_category_idx` ON `resource_items` (`category`);
+CREATE INDEX IF NOT EXISTS `agent_runs_conversation_idx` ON `agent_runs` (`conversationId`);--> statement-breakpoint
+CREATE INDEX IF NOT EXISTS `ai_conversations_user_idx` ON `ai_conversations` (`userId`);--> statement-breakpoint
+CREATE INDEX IF NOT EXISTS `ai_conversations_guest_idx` ON `ai_conversations` (`anonymousSessionId`);--> statement-breakpoint
+CREATE INDEX IF NOT EXISTS `ai_messages_conversation_idx` ON `ai_messages` (`conversationId`);--> statement-breakpoint
+CREATE INDEX IF NOT EXISTS `projects_user_idx` ON `projects` (`userId`);--> statement-breakpoint
+CREATE INDEX IF NOT EXISTS `resource_bookmarks_resource_idx` ON `resource_bookmarks` (`resourceId`);--> statement-breakpoint
+CREATE INDEX IF NOT EXISTS `resource_items_kind_idx` ON `resource_items` (`kind`);--> statement-breakpoint
+CREATE INDEX IF NOT EXISTS `resource_items_category_idx` ON `resource_items` (`category`);

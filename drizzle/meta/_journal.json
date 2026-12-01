@@ -15,6 +15,13 @@
       "when": 1796086142434,
       "tag": "0001_safe_shriek",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1796087327003,
+      "tag": "0002_complete_managed_schema",
+      "breakpoints": true
     }
   ]
 }
