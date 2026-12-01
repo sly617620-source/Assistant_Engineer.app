@@ -5,12 +5,48 @@ import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-
 import { BlockCard, EmptyState, SectionHeading, TemplateCard } from "@/components/mvp-ui";
 import { ScreenContainer } from "@/components/screen-container";
 import { categories, filterBlocks, programs, templates } from "@/data/catalog";
+import { trpc } from "@/lib/trpc";
 
 export default function LibraryScreen() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("الكل");
   const [program, setProgram] = useState("الكل");
-  const filteredBlocks = useMemo(() => filterBlocks(query, category, program), [query, category, program]);
+  const resourcesQuery = trpc.resources.list.useQuery(undefined, { staleTime: 30_000 });
+  const remoteBlocks = useMemo(() => (resourcesQuery.data?.items ?? []).filter((item) => item.kind === "block").map((item) => ({
+    id: item.id,
+    nameAr: item.nameAr,
+    nameEn: item.nameEn,
+    category: item.category,
+    categoryAr: item.categoryAr ?? item.category,
+    program: (item.program ?? "AutoCAD") as "AutoCAD" | "Revit" | "SketchUp",
+    unit: (item.unit ?? "mm") as "mm" | "cm" | "m",
+    insertionPoint: item.insertionPoint ?? "غير محدد",
+    license: item.license ?? "مراجعة الترخيص مطلوبة",
+    views: item.views as ("Plan" | "Elevation" | "Section")[],
+    size: item.size ?? "غير محدد",
+    accent: item.accent ?? "#456B8D",
+    description: item.description,
+    tags: item.tags,
+  })), [resourcesQuery.data]);
+  const remoteTemplates = useMemo(() => (resourcesQuery.data?.items ?? []).filter((item) => item.kind === "template").map((item) => ({
+    id: item.id,
+    nameAr: item.nameAr,
+    nameEn: item.nameEn,
+    format: item.format ?? "A1",
+    scale: item.scale ?? "1:100",
+    category: item.category,
+    description: item.description,
+  })), [resourcesQuery.data]);
+  const allBlocks = remoteBlocks.length ? remoteBlocks : undefined;
+  const filteredBlocks = useMemo(() => {
+    if (!allBlocks) return filterBlocks(query, category, program);
+    const normalized = query.trim().toLowerCase();
+    return allBlocks.filter((block) => {
+      const matchesQuery = !normalized || [block.nameAr, block.nameEn, block.categoryAr, ...block.tags].join(" ").toLowerCase().includes(normalized);
+      return matchesQuery && (category === "الكل" || block.category === category) && (program === "الكل" || block.program === program);
+    });
+  }, [allBlocks, query, category, program]);
+  const visibleTemplates = remoteTemplates.length ? remoteTemplates : templates;
 
   return (
     <ScreenContainer>
@@ -40,9 +76,9 @@ export default function LibraryScreen() {
         {filteredBlocks.length ? filteredBlocks.map((block) => <BlockCard key={block.id} block={block} />) : <EmptyState title="لم نعثر على مورد" description="جرّب كلمة مختلفة أو أزل أحد الفلاتر للوصول إلى نتائج أكثر." />}
 
         <SectionHeading title="قوالب اللوحات" />
-        {templates.map((template) => <TemplateCard key={template.id} template={template} />)}
+        {visibleTemplates.map((template) => <TemplateCard key={template.id} template={template} />)}
 
-        <View style={styles.libraryNote}><MaterialIcons name="verified" size={18} color="#3B829C" /><Text style={styles.noteText}>كل محتوى هذه النسخة تجريبي إلى حين تثبيت المصدر والترخيص في Backend الإنتاجي.</Text></View>
+        <View style={styles.libraryNote}><MaterialIcons name="verified" size={18} color="#3B829C" /><Text style={styles.noteText}>{resourcesQuery.data?.source === "database" ? "الموارد الحالية محمّلة من قاعدة البيانات. تحقّق من الترخيص والمصدر قبل استخدامها في مشروع فعلي." : "تعمل المكتبة مؤقتًا على بيانات محلية إلى أن يتوفر اتصال Backend وقاعدة البيانات."}</Text></View>
       </ScrollView>
     </ScreenContainer>
   );

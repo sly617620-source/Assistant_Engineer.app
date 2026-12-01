@@ -26,6 +26,7 @@ export default function TabLayout() {
       <Tabs.Screen name="index" options={{ title: "الرئيسية", tabBarIcon: ({ color }) => <IconSymbol size={23} name="house.fill" color={color} /> }} />
       <Tabs.Screen name="library" options={{ title: "المكتبة", tabBarIcon: ({ color }) => <IconSymbol size={23} name="square.grid.2x2.fill" color={color} /> }} />
       <Tabs.Screen name="calculators" options={{ title: "الحاسبات", tabBarIcon: ({ color }) => <IconSymbol size={23} name="calculator.fill" color={color} /> }} />
+      <Tabs.Screen name="ai" options={{ title: "المساعد", tabBarIcon: ({ color }) => <IconSymbol size={23} name="auto.awesome" color={color} /> }} />
       <Tabs.Screen name="profile" options={{ title: "حسابي", tabBarIcon: ({ color }) => <IconSymbol size={23} name="person.crop.circle.fill" color={color} /> }} />
     </Tabs>
   );

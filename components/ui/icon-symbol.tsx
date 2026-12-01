@@ -10,6 +10,7 @@ const MAPPING: Record<string, MaterialIconName> = {
   "square.grid.2x2.fill": "grid-view",
   "calculator.fill": "calculate",
   "person.crop.circle.fill": "account-circle",
+  "auto.awesome": "auto-awesome",
   "paperplane.fill": "send",
   "chevron.left.forwardslash.chevron.right": "code",
   "chevron.right": "chevron-right",

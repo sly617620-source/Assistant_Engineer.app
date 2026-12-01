@@ -8,6 +8,7 @@ import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { createCorsMiddleware } from "./cors";
 import { clearLegacySessionCookie } from "./cookies";
+import { getDatabaseTables } from "../db";
 
 async function startServer() {
   const app = express();
@@ -22,8 +23,9 @@ async function startServer() {
   registerStorageProxy(app);
   registerOAuthRoutes(app);
 
-  app.get("/api/health", (_req, res) => {
-    res.json({ ok: true, timestamp: Date.now() });
+  app.get("/api/health", async (_req, res) => {
+    const database = await getDatabaseTables();
+    res.json({ ok: true, timestamp: Date.now(), database });
   });
 
   app.use(

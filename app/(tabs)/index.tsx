@@ -41,7 +41,7 @@ export default function HomeScreen() {
           <QuickAction icon="grid-view" label="المكتبة" caption="بلوكات وقوالب" color="#E5A500" onPress={() => router.push("/library")} />
           <QuickAction icon="calculate" label="الحاسبات" caption="نتائج سريعة" color="#3B829C" onPress={() => router.push("/calculators")} />
           <QuickAction icon="folder-open" label="مشاريعي" caption="قريبًا في MVP" color="#D66C39" onPress={() => undefined} />
-          <QuickAction icon="auto-awesome" label="مساعد AI" caption="قريبًا" color="#7953A6" onPress={() => undefined} />
+          <QuickAction icon="auto-awesome" label="مساعد AI" caption="اسأل وكيلًا" color="#7953A6" onPress={() => router.push("/ai")} />
         </ScrollView>
 
         <SectionHeading title="موارد مقترحة" action="عرض الكل" onAction={() => router.push("/library")} />
